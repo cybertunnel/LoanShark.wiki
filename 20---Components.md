@@ -11,6 +11,12 @@ These components are required for LoanShark to run properly
 LoanShark is a sand-boxed application,running in user-mode. In other words, LoanShark doesn't have admin rights, and its capabilities are tightly controlled by Apple.
 
 ### LoanShark Structure
+| Folder | Use |
+|:--- | :--- |
+| /Library/Application Support/LoanShark/LoanShark.app | The Application |
+| /Library/Application Support/LoanShark/com.github.cybertunnel.LoanShark.launch.sh | script which the LaunchAgent calls on |
+| /Library/Preferences/com.github.cybertunnel.LoanShark.plist | `.plist` with the preference settings |
+| /Library/LaunchAgents/com.github.cybertunnel.LoanShark.plist | LoanShark LaunchAgent |
 
 ### Plist Structure
 
