@@ -6,6 +6,15 @@ These settings will help customize the screen presented to the user when the loa
   - Default of 60 seconds
 - `logoutMessage`: The message given to the user when window is presented
 
+```xml
+<dict>
+  <key>logoffTimer</key>
+  <number>600</number>
+  <key>logoutMessage</key>
+  <string>Please return to your IT gurus</string>
+</dict>
+```
+
 ## Authentication
 These settings will enable you to use Jamf Pro to authenticate users and allow access if they belong in specific group IDs.
 - `jamfURL`: The URL of your jamf pro server, example: `mdm.acme.com`
@@ -13,13 +22,15 @@ These settings will enable you to use Jamf Pro to authenticate users and allow a
   - Method of obtaining this coming soon
 
 ```xml
-<key>jamfURL</key>
-<string>mdm.acme.com</string>
-<key>authorizedGroupIDs</key>
-<array>
-<number>1</number>,
-<number>2</number>
-</array>
+<dict>
+  <key>jamfURL</key>
+  <string>mdm.acme.com</string>
+  <key>authorizedGroupIDs</key>
+  <array>
+    <number>1</number>,
+    <number>2</number>
+  </array>
+</dict>
 ```
 
 
@@ -27,9 +38,11 @@ These settings will enable you to use Jamf Pro to authenticate users and allow a
 These settings will help empower your end users in selecting the right extension option.
 - `extensionOptions`: The options you want to provide to end users for extending loaners.
 ```xml
-<key>extensionOptions</key>
-<array>
-  <string>1 Day</string>,
-  <string>2 Days</string>
-<array>
+<dict>
+  <key>extensionOptions</key>
+  <array>
+    <string>1 Day</string>
+    <string>2 Days</string>
+  <array>
+</dict>
 ```
