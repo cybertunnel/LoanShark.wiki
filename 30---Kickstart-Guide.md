@@ -2,4 +2,81 @@
 
 ![LoanShark Logo](https://user-images.githubusercontent.com/23121750/55338309-71916300-546e-11e9-8517-b3d5cbd4ffbd.png)
 
-## Coming Soon to a Wiki near you
+## Step 1: Getting LoanShark Assets
+1. Go to https://github.com/cybertunnel/LoanShark/releases
+2. Download the latest LoanShark-Installer.zip & the LoanShark.app
+3. Unzip it
+
+Screenshot Placeholder
+
+## Step 2: Getting Administrator Group ID(s)
+LoanShark uses the Jamf API to perform the authentication and obtains the authenticated user's group membership(s) to perform a check if they are authorized.
+
+1. Navigate to your Jamf Pro instance, and select the gear in the top right corner to open Jamf Pro's Settings.
+
+![Jamf Pro Settings](https://user-images.githubusercontent.com/23121750/55482886-6fa4dc80-55f3-11e9-8e1d-e660dcab4a90.png)
+
+2. Click the `Jamf Pro User Accounts & Groups` under *System Settings*
+
+![Users & Groups](https://user-images.githubusercontent.com/23121750/55482979-a4b12f00-55f3-11e9-927f-c4441709c976.png)
+
+3. In this pane, select the group which you want to be able to manage LoanShark under `Jamf Pro User Groups`.
+
+![Jamf Pro Group Membership](https://user-images.githubusercontent.com/23121750/55483280-45075380-55f4-11e9-9b72-0f361aa96192.png)
+
+4. In your navigation bar, copy the URL.
+
+Should look like this: `https://mdm.acme.com:8443/groups.html?id=1&o=r`
+
+In this case, `id=1` is that group's ID.
+
+So in the *Configuring LoanShark Preferences* you would input this ID of `1` into the array.
+
+*Note:* LoanShark supports multiple groups being able to administer the loaning period, perform step 3 and 4 again until all the group IDs you need are recorded.
+
+## Step 3: Configuring LoanShark Preferences
+
+### Manual Method
+*Note:* Manually entering the keys via. `payload/Library/Preferences/com.github.cybertunnel.LoanShark.plist` is the default method. However, this enables the user to change these preferences if they have admin(sudo) access.
+
+In `payload/Library/Preferences` you will find `com.github.cybertunnel.LoanShark.plist`
+
+This is a Property List (plist) in XML format which contains settings which LoanShark uses to provide a custom experience.
+
+A good editor is either Xcode (free on the Mac App Store) or PlistEdit Pro, available at https://www.fatcatsoftware.com/plisteditpro/
+
+Screenshots
+
+
+
+
+### Configuration Profile Method
+Process coming...
+
+### Preference keys to set
+
+| Key Name | Type | Default | Description | Required | Example |
+| :------- | :--: |:-----: | :--------- | :------: | :------ |
+| jamfURL | String | `none` | The url to your Jamf Pro instance | yes | `mdm.acme.com` |
+| authorizedGroupIds | Array of Numbers | `none` | The Jamf Pro user group memberships of users who should be able to access LoanShark's management interfaces | yes | `1` |
+| extensionOptions | Array of Strings | `None Set`| The options available for the user to select as extension possibilities | yes | `1 day` |
+| logOffTimer | Number | 60 | The amount of time, in seconds, until the user gets logged out after the Expiration screen gets displayed | no | `120` for 2 minutes |
+| lockoutMessage | String | `none` | The message displayed to the end user which the loaning period expires | yes | `Please return to your IT folks` |
+| enableDebugging | Bool | `false` | The ability to access debugging menus and features, read more [here](https://google.com) | no | `YES` |
+
+## Step 4: Generating LoanShark.pkg
+1. Is the `payload/Library/Preferences/com.github.cybertunnel.LoanShark.plist` configured?
+2. Have you copied the LoanShark.app into: `payload/Library/Application Support/LoanShark/`?
+
+Please double check all the above, then execute the `build_pkg.sh` located in the Installer folder in the Terminal.
+
+Screenshot
+
+If everything worked you should get the LoanSharkInstaller-xxxxx.pkg under the scripts folder:
+
+Screenshot
+
+## Step 5: Upload into Jamf Pro
+You need to upload the LoanSharkInstaller-xxxxx.pkg into Jamf Pro. Depending on your deployment style, you may want this to be one of the first few policies which executes on a loaner machine.
+
+## Grab a 🍺, Have Fun Testing! 🧪
