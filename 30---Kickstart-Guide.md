@@ -62,7 +62,7 @@ Process coming...
 | extensionOptions | Array of Strings | `None Set`| The options available for the user to select as extension possibilities | yes | `1 day` |
 | logOffTimer | Number | 60 | The amount of time, in seconds, until the user gets logged out after the Expiration screen gets displayed | no | `120` for 2 minutes |
 | lockoutMessage | String | `none` | The message displayed to the end user which the loaning period expires | yes | `Please return to your IT folks` |
-| enableDebugging | Bool | `false` | The ability to access debugging menus and features, read more [here](https://google.com) | no | `YES` |
+| enableDebugging | Bool | `false` | The ability to access debugging menus and features, read more [here](https://github.com/cybertunnel/LoanShark/wiki/70---Advanced#enabling-debugging-mode) | no | `YES` |
 
 ## Step 4: Generating LoanShark.pkg
 1. Is the `payload/Library/Preferences/com.github.cybertunnel.LoanShark.plist` configured?
