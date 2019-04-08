@@ -32,7 +32,21 @@ These settings will enable you to use Jamf Pro to authenticate users and allow a
   </array>
 </dict>
 ```
-
+### Authenticating to Jamf Cloud
+Jamf Cloud doesn't use the default `8443` port, so you will have to let LoanShark know you are using a Jamf Cloud instance by structuring your preference file like below:
+```xml
+<dict>
+  <key>jamfURL</key>
+  <string>mdm.acme.com</string>
+  <key>authorizedGroupIDs</key>
+  <array>
+    <number>1</number>,
+    <number>2</number>
+  </array>
+  <key>jamfCloud</key>
+  <true/>
+</dict>
+```
 
 ## Extension Selections
 These settings will help empower your end users in selecting the right extension option.
