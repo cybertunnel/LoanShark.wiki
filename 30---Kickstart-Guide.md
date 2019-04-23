@@ -9,7 +9,7 @@
 
 Screenshot Placeholder
 
-## Step 2: Getting Administrator Group ID(s)
+## Step 2: Getting Administrator Group ID(s) (Jamf Based Authentication)
 LoanShark uses the Jamf API to perform the authentication and obtains the authenticated user's group membership(s) to perform a check if they are authorized.
 
 1. Navigate to your Jamf Pro instance, and select the gear in the top right corner to open Jamf Pro's Settings.
@@ -57,12 +57,14 @@ Process coming...
 
 | Key Name | Type | Default | Description | Required | Example |
 | :------- | :--: |:-----: | :--------- | :------: | :------ |
-| jamfURL | String | `none` | The url to your Jamf Pro instance | yes | `mdm.acme.com` |
+| jamfURL | String | `none` | The url to your Jamf Pro instance. If not using Jamf Pro for authentication, checkout the `sharedSecret` key | yes | `mdm.acme.com` |
 | authorizedGroupIds | Array of Numbers | `none` | The Jamf Pro user group memberships of users who should be able to access LoanShark's management interfaces | yes | `1` |
 | extensionOptions | Array of Strings | `None Set`| The options available for the user to select as extension possibilities | yes | `1 day` |
 | logOffTimer | Number | 60 | The amount of time, in seconds, until the user gets logged out after the Expiration screen gets displayed | no | `120` for 2 minutes |
 | lockoutMessage | String | `none` | The message displayed to the end user which the loaning period expires | yes | `Please return to your IT folks` |
 | enableDebugging | Bool | `false` | The ability to access debugging menus and features, read more [here](https://github.com/cybertunnel/LoanShark/wiki/70---Advanced#enabling-debugging-mode) | no | `YES` |
+| sharedSecret | String | `none` | This is a SHA256 hash of a password/secret. This enables authentication via. Command Line Interface, along with use without Jamf Pro | no (yes if using CLI) | `D5F0EEA436EEC8980AAF136DE992A8ACBACEDBEF802390F56433988B28CBF181` |
+| sharedSecretAuth | Bool | `false` | Ability to use the shared secret for authentication instead of username and password | `NO` | `YES` |
 
 ## Step 4: Generating LoanShark.pkg
 1. Is the `payload/Library/Preferences/com.github.cybertunnel.LoanShark.plist` configured?
