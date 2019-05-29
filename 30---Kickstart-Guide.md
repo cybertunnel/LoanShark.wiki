@@ -9,8 +9,12 @@
 
 Screenshot Placeholder
 
-## Step 2: Getting Administrator Group ID(s) (Jamf Based Authentication)
-LoanShark uses the Jamf API to perform the authentication and obtains the authenticated user's group membership(s) to perform a check if they are authorized.
+
+## Step 2: Determine Authentication Method (Jamf Pro or Shared Secret)
+Authentication is used to ensure only authorized folks are able to management the loaner period and configuration. If you have Jamf Pro, it is recommened to use Jamf Pro's authentication to ensure full integration.
+
+### Jamf Pro Based Authentication
+LoanShark uses the Jamf API to perform the authentication and obtains the authenticated user's group membership(s) to perform a check fi they are authorized to administer the loaner.
 
 1. Navigate to your Jamf Pro instance, and select the gear in the top right corner to open Jamf Pro's Settings.
 
@@ -33,6 +37,17 @@ In this case, `id=1` is that group's ID.
 So in the *Configuring LoanShark Preferences* you would input this ID of `1` into the array.
 
 *Note:* LoanShark supports multiple groups being able to administer the loaning period, perform step 3 and 4 again until all the group IDs you need are recorded.
+
+### Shared Secret Based Authentication (0.3+)
+This method is MDM agnostic and might be more ideal in specific situations than the Jamf Pro integration.
+
+*Note:* If using the command line interface and/or automation, you need to still generate the SHA256 hash to allow authentication on the command line level in a secure fasion.
+
+1. Determine the password or passphrase you want to use to authenticate against
+2. Generate a SHA256 hash using your tool of choice
+    - I used an online generator like [this one](https://passwordsgenerator.net/sha256-hash-generator/)
+3. Save the generated hash and place it in the `sharedSecret` preference
+4. Set the `sharedSecretAuth` to `True` or `YES` to let LoanShark know to use SharedSecret instead of the Jamf Pro integration.
 
 ## Step 3: Configuring LoanShark Preferences
 
