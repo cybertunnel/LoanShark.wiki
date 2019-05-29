@@ -94,7 +94,7 @@ If everything worked you should get the LoanSharkInstaller-xxxxx.pkg under the s
 
 Screenshot
 
-## Step 5: Upload into Jamf Pro
-You need to upload the LoanSharkInstaller-xxxxx.pkg into Jamf Pro. Depending on your deployment style, you may want this to be one of the first few policies which executes on a loaner machine.
+## Step 5: Upload into Your MDM Solution
+You will need to upload the LoanSharkInstaller-xxxxx.pkg into your MDM provider. Depending on your deployment style, you may want this to be one fo the first few packages installed on a loaner machine.
 
 ## Grab a 🍺, Have Fun Testing! 🧪
