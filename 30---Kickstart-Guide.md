@@ -66,7 +66,94 @@ Screenshots
 
 
 ### Configuration Profile Method
-Process coming...
+*Note:* If using Jamf Pro, it is best to upload the plist to the Custom Payload section of the Configuration Profile Creation screen. This would automatically create a configuration profile for use inside your environment.
+
+Update the below configuration profile with the correct values for your configuration
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1">
+    <dict>
+        <key>PayloadUUID</key>
+        <string>FF1D8EE8-F7D6-4159-818F-64B694B22FD7</string>
+        <key>PayloadType</key>
+        <string>Configuration</string>
+        <key>PayloadOrganization</key>
+        <string>Acme Corporation</string>
+        <key>PayloadIdentifier</key>
+        <string>FF1D8EE8-F7D6-4159-818F-64B694B22FD7</string>
+        <key>PayloadDisplayName</key>
+        <string>LoanShark Configuration</string>
+        <key>PayloadDescription</key>
+        <string/>
+        <key>PayloadVersion</key>
+        <integer>1</integer>
+        <key>PayloadEnabled</key>
+        <true/>
+        <key>PayloadRemovalDisallowed</key>
+        <true/>
+        <key>PayloadScope</key>
+        <string>System</string>
+        <key>PayloadContent</key>
+        <array>
+            <dict>
+                <key>PayloadUUID</key>
+                <string>C86CE3CB-68E6-4BFD-B207-94A4A8A1C99E</string>
+                <key>PayloadType</key>
+                <string>com.apple.ManagedClient.preferences</string>
+                <key>PayloadOrganization</key>
+                <string>Acme Corporation</string>
+                <key>PayloadIdentifier</key>
+                <string>C86CE3CB-68E6-4BFD-B207-94A4A8A1C99E</string>
+                <key>PayloadDisplayName</key>
+                <string>Custom</string>
+                <key>PayloadDescription</key>
+                <string/>
+                <key>PayloadVersion</key>
+                <integer>1</integer>
+                <key>PayloadEnabled</key>
+                <true/>
+                <key>PayloadContent</key>
+                <dict>
+                    <key>com.github.cybertunnel.LoanShark</key>
+                    <dict>
+                        <key>Forced</key>
+                        <array>
+                            <dict>
+                            <key>mcx_preference_settings</key>
+                            <dict>
+                                <key>lockoutMessage</key>
+                                <string>This loaning period has expired. Please return to the IT member listed below.</string>
+                                <key>logoffTimer</key>
+                                <integer>60</integer>
+                                <key>jamfURL</key>
+                                <string>mdm.acme.com</string>
+                                <key>authorizedGroupIDs</key>
+                                <array>
+                                    <integer>1</integer>
+                                    <integer>2</integer>
+                                </array>
+                                <key>extensionOptions</key>
+                                <array>
+                                    <string>1 Day</string>
+                                    <string>3 Days</string>
+                                    <string>5 Days</string>
+                                    <string>7 Days</string>
+                                    <string>1 Week</string>
+                                    <string>2 Weeks</string>
+                                    <string>3 Weeks</string>
+                                    <string>1 Month</string>
+                                </array>
+                            </dict>
+                        </dict>
+                    </array>
+                </dict>
+            </dict>
+        </dict>
+    </array>
+</dict>
+</plist>
+```
 
 ### Preference keys to set
 
@@ -94,7 +181,7 @@ If everything worked you should get the LoanSharkInstaller-xxxxx.pkg under the s
 
 Screenshot
 
-## Step 5: Upload into Your MDM Solution
-You will need to upload the LoanSharkInstaller-xxxxx.pkg into your MDM provider. Depending on your deployment style, you may want this to be one fo the first few packages installed on a loaner machine.
+## Step 5: Upload into Jamf Pro
+You need to upload the LoanSharkInstaller-xxxxx.pkg into Jamf Pro. Depending on your deployment style, you may want this to be one of the first few policies which executes on a loaner machine.
 
 ## Grab a 🍺, Have Fun Testing! 🧪
