@@ -2,8 +2,6 @@
 These preferences are all the preferences used by LoanShark.
 ## Configuration Preferences 
 
-| Preference | Description |  
-| --- | --- |
 | Key Name | Type | Default | Description | Required | Example |
 | :------- | :--: |:-----: | :--------- | :------: | :------ |
 | jamfURL | String | `none` | The url to your Jamf Pro instance. If not using Jamf Pro for authentication, checkout the `sharedSecret` key | yes | `mdm.acme.com` |
