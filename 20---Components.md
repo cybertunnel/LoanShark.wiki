@@ -3,7 +3,7 @@
 These components are required for LoanShark to run properly
 - LoanShark app
 - `.plist` file for preferences
-- Jamf Pro
+- Jamf Pro (_optional_)
 
 ## LoanShark
 
