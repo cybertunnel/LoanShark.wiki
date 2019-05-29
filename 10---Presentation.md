@@ -15,7 +15,7 @@ For the end-user, the process is fairly simple:
 ## From an Administrator Perspective
 For an administrator, it is easy to know what the user needs/wants.
 1. Administrator recieves request for loaner.
-2. LoanShark is configured after authenticating to LoanShark using the Jamf Pro API
+2. LoanShark is configured after authenticating to LoanShark using the Jamf Pro API or Shared Secret (0.3+)
 3. Hand off loaner to end user.
 4. Wait for extension request via. email or loaner to be returned.
 5. Perform extension request if desired.
