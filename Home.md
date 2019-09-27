@@ -3,7 +3,7 @@
 This wiki contains additional development, deployment, and configuration information that may be useful for people who deploy LoanShark.
 
 ## New to LoanShark? 🦈 
-Check out our Kickstart Guide! You should be in the water swimming in no time.
+First check out the presentation section of LoanShark to help understand why people use LoanShark.Then, check out our Kickstart Guide! You should be in the water swimming in no time.
 
 ## Configuration Issues?
 Check out these useful sections:
