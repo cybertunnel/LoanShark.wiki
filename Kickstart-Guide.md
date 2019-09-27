@@ -59,3 +59,6 @@ This method is MDM agnostic and might be more ideal in specific situations than 
 
 ## Preference Keys
 
+# Build LoanShark Package
+
+# Deploy
