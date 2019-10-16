@@ -18,15 +18,15 @@ LoanShark uses the Jamf’s UAPI endpoints to perform the authentication and obt
 
 1. Navigate to your Jamf Pro instance, and select the gear in the top right corner to open Jamf Pro’s settings.
 
-[ Screenshot ]
+![Jamf Pro - Settings](https://user-images.githubusercontent.com/23121750/55482886-6fa4dc80-55f3-11e9-8e1d-e660dcab4a90.png)
 
 2. Click the `Jamf Pro User Accounts & Groups` under System Settings
 
-[ Screenshot ]
+![Jamf Pro - Settings - User Accounts](https://user-images.githubusercontent.com/23121750/55482979-a4b12f00-55f3-11e9-927f-c4441709c976.png)
 
 3. Select the group which you want to allow the ability to manage LoanShark under `Jamf Pro User Groups`.
 
-[ Screenshot ]
+![Jamf Pro - Settings - User Groups](https://user-images.githubusercontent.com/23121750/55483280-45075380-55f4-11e9-9b72-0f361aa96192.png)
 
 4. In your navigation bar, copy the URL.
    - Should look like: `https://mdm.acme.com:8443/groups.html?id=1&o=r`
@@ -40,7 +40,7 @@ LoanShark uses the Jamf’s UAPI endpoints to perform the authentication and obt
 
 This method is MDM agnostic and might be more ideal in specific situations than the Jamf Pro integration.
 
-*Note: If using the command line interface and/or automation, you need to still generate the SHA256 hash to allow authentication n the command line level in a secure fashion.*
+*Note: If using the command line interface and/or automation, you need to still generate the SHA256 hash to allow authentication in the command line level in a secure fashion.*
 
 1. Determine the password or passphrase you want to use to authenticate against
    - Example: `SuperMonkey<3Banana2019`
@@ -63,9 +63,7 @@ In `payload/Library/Preferences` you will find `com.github.cybertunnel.LoanShark
 
 Open this `.plist` file in your favorite editor. Some suggested ones are Xcode, or PlistEdit Pro which is available on [their website](https://www.fatcatsoftware.com/plisteditpro/)
 
-Checkout the [Preference Keys](##Preference Keys) section of this page for what each key does.
-
-[ Screenshots ]
+Checkout the [Preference Keys](#preference-keys) section of this page for what each key does.
 
 ## Configuration Profile
 
@@ -184,7 +182,7 @@ Before building your package, make sure you check the following:
 
 Once the everything is checked, in Terminal run the `build_pkg.sh` script located in the installer folder.
 
-[ Screenshot ]
+![Installation Folder - build.sh](https://user-images.githubusercontent.com/23121750/66934680-dc6c4b00-f008-11e9-8bdc-df8de8dcda70.png)
 
 # Deploy
 
