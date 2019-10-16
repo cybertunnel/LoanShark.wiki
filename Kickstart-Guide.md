@@ -5,7 +5,7 @@ Please be patient as we update our Wiki. 😄
 1. Go to https://github.com/cybertunnel/LoanShark/releases
 2. Downlaod the latest LoanShark-Installer.zip and the LoanShark.app
 Unzip it
-[ Screenshot ]
+![Github - Releases](https://user-images.githubusercontent.com/23121750/66932132-218e7e00-f005-11e9-9dcc-8125a94744d9.png)
 
 # Determine Authentication Method
 ## Jamf Pro or Shared Secret/Passphrase
