@@ -3,7 +3,7 @@
 This wiki contains additional development, deployment, and configuration information that may be useful for people who deploy LoanShark.
 
 ## New to LoanShark? 🦈 
-First check out the [presentation](/cybertunnel/LoanShark/wiki/Presentation) section of LoanShark to help understand why people use LoanShark.Then, check out our [Kickstart Guide](/cybertunnel/LoanShark/wiki/Kickstart-Guide)! You should be in the water swimming in no time.
+First check out the [presentation](/cybertunnel/LoanShark/wiki/Presentation) section of LoanShark to help understand why people use LoanShark. Then, check out our [Kickstart Guide](/cybertunnel/LoanShark/wiki/Kickstart-Guide)! You should be in the water swimming in no time.
 
 ## Configuration Issues?
 Check out these useful sections:
